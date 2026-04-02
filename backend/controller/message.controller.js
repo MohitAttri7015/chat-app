@@ -1,5 +1,6 @@
 import Conversation from "../models/conversation.model.js";
 import Message from "../models/message.model.js";
+import { getReceiverId, io } from "../socket/socket.js";
 
 export const sendMessage = async (req, res) => {
     try {
@@ -36,6 +37,12 @@ export const sendMessage = async (req, res) => {
             newMessage.save(),
             converstion.save()
         ]);
+
+
+        const receiverSocketId = getReceiverId(receiverId);
+        if (receiverSocketId) {
+            io.to(receiverSocketId).emit('new-message', newMessage);
+        }
 
         res.status(201).json(newMessage);
 

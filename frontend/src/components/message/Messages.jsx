@@ -2,10 +2,12 @@ import Message from "./Message";
 import useGetMessages from "../../hooks/useGetMessages";
 import MessageSkeleton from "../skeletons/messageSkeleton";
 import { useRef, useEffect } from "react";
+import useListenMessage from "../../hooks/useListenMessage";
 
 const Messages = () => {
 	const { loading, messages } = useGetMessages();
 	const lastMsgRef = useRef();
+	useListenMessage();
 
 	useEffect(() => {
 		setTimeout(() => {
