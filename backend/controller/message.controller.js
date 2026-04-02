@@ -59,7 +59,7 @@ export const getMessage = async (req, res) => {
         }).populate("messages");
 
         if (!converstion) {
-            return res.status(404).json([]);
+            return res.status(200).json([]);
         }
 
         const messages = converstion.messages;
